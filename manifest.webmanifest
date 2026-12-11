@@ -1,12 +1,10 @@
 {
   "name": "FishCost - Fish Club Maliyet",
   "short_name": "FishCost",
-  "description": "Fish Club ürün reçetesi, sipariş fişi ve net kazanç hesaplama",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#eaf3fb",
   "theme_color": "#dcecf8",
-  "lang": "tr",
   "icons": [
     {
       "src": "icon-192.png",

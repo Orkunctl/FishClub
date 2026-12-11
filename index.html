@@ -164,6 +164,8 @@ function render(){let s=db.settings;$('homeTarget').textContent=s.target;$('home
  $('sTarget').value=s.target;$('sCommission').value=s.commission;$('sCommissionVat').value=s.commissionVat;$('sDiscount').value=s.discount;$('sCourier').value=s.courier;
  $('ingredientList').innerHTML=db.ingredients.map(i=>`<div class="listitem row"><div><div class="itemname">${i.name}</div><div class="meta">${fmt(i.qty)} ${i.unit} alış · ${money(i.price)} · birim ${money(unitCost(i))}/${i.unit}</div></div><button class="danger" onclick="deleteIngredient(${i.id})">Sil</button></div>`).join('')||'<div class="empty">Henüz malzeme eklenmedi.</div>';
  $('rIngredient').innerHTML=db.ingredients.map(i=>`<option value="${i.id}">${i.name} · ${money(unitCost(i))}/${i.unit}</option>`).join('')||'<option value="">Önce malzeme ekle</option>';
+ $('oProduct').innerHTML=db.products.map(p=>`<option value="${p.id}">${p.name} · birim maliyet ${money(costOf(p))}</option>`).join('')||'<option value="">Önce Ürünler bölümünden ürün/reçete oluştur</option>';
+
  $('productCount').textContent=db.products.length;renderProductList();
  $('homeProducts').innerHTML=db.products.slice(0,4).map(p=>productCard(p,true)).join('')||'<div class="empty">İlk ürün reçeteni oluşturarak başlayabilirsin.</div>';
  if($('productform').classList.contains('active')){renderDraft();refreshDraft()}
