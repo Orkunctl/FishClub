@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FishCost">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>FishCost | Fish Club Maliyet</title>
+<style>
+:root{color-scheme:dark;--bg:#08111f;--panel:#111e30;--panel2:#17283d;--line:#2b4059;--txt:#f3f7fc;--muted:#91a5bd;--blue:#38bdf8;--teal:#38d9bd;--gold:#f4c66a;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -8%,#17415a 0,transparent 38%),var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:95px}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}h1{font-size:25px;letter-spacing:-.6px;margin:0}h2{font-size:18px;margin:0 0 14px}h3{font-size:15px;margin:0 0 8px}.sub{font-size:12px;color:var(--muted);margin-top:5px}.pill{border:1px solid #31516b;background:#102b40;color:#8bdcff;padding:6px 10px;border-radius:99px;font-size:10px}
+main{max-width:760px;margin:auto;padding:8px 15px 24px}.page{display:none}.page.active{display:block}.card{background:linear-gradient(145deg,#15243a,#101b2b);border:1px solid var(--line);border-radius:21px;padding:16px;margin-bottom:13px;box-shadow:0 12px 25px #0002}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#0d1929;border:1px solid #293e56;border-radius:16px;padding:13px}.label{font-size:10px;letter-spacing:.7px;color:var(--muted);text-transform:uppercase}.value{font-size:24px;font-weight:750;letter-spacing:-.6px;margin:7px 0 3px}.hint{font-size:10px;color:var(--muted)}.teal{color:var(--teal)}.gold{color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.section{margin-top:18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.link{background:none;border:0;color:var(--blue);font-size:12px;padding:5px}
+label{display:block;color:#aabbd0;font-size:12px;margin:12px 0 6px}input,select{width:100%;padding:12px;background:#091524;border:1px solid #304760;border-radius:12px;color:var(--txt);font-size:15px;min-width:0}input:focus,select:focus{outline:1px solid var(--blue)}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+button{font:inherit}.primary{width:100%;padding:13px 14px;border:0;border-radius:14px;background:linear-gradient(100deg,#138ed0,#36c4ed);color:white;font-weight:750;margin-top:13px}.secondary{background:#1b3047;border:1px solid #35516c;color:#e6f1fb;border-radius:12px;padding:10px 12px}.danger{color:var(--red);background:none;border:0;padding:5px}.small{font-size:11px;color:var(--muted);line-height:1.5}.listitem{padding:12px 0;border-bottom:1px solid #293d54}.listitem:last-child{border-bottom:0}.itemname{font-weight:650}.meta{font-size:11px;color:var(--muted);margin-top:4px}.price{font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#091421ed;backdrop-filter:blur(18px);border-top:1px solid #263a52;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:#8499b1;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px;min-width:0}nav b{font-size:19px;font-weight:500}nav button.active{color:var(--blue)}
+.result{background:linear-gradient(145deg,#0d3042,#102b3d);border:1px solid #28617a;border-radius:18px;padding:15px;margin-top:13px}.result .big{font-size:28px;font-weight:800;color:#78e6d0}.resultrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff15;font-size:12px}.resultrow:last-child{border:0}.badge{background:#143d38;color:#7ce4c8;padding:4px 7px;border-radius:7px;font-size:10px}
+</style></head>
+<body>
+<header style="display:block;padding-top:16px"><div style="display:flex;justify-content:center;background:#fff;border-radius:14px;padding:6px 10px;margin-bottom:12px"><img src="fishclub-logo.jpg" alt="Fish Club Seafood Kitchen" style="display:block;width:100%;max-width:390px;height:auto;object-fit:contain"></div><div class="row"><div><h1>FishCost</h1><div class="sub">Reçete, maliyet ve doğru fiyat</div></div><span class="pill">FOOD COST</span></div></header>
+<main>
+<section id="home" class="page active">
+ <div class="card"><div class="row"><div><h2>İşletme özeti</h2><div class="small">Ürün reçetelerin ve maliyet kontrolün</div></div><span class="badge">HEDEF FC <span id="homeTarget">30</span>%</span></div>
+ <div class="grid section">
+  <div class="metric"><div class="label">Kayıtlı ürün</div><div class="value" id="countProducts">0</div><div class="hint">Reçetesi oluşturulan</div></div>
+  <div class="metric"><div class="label">Malzeme</div><div class="value" id="countIngredients">0</div><div class="hint">Stok kartı</div></div>
+  <div class="metric"><div class="label">Ortalama food cost</div><div class="value teal" id="avgFC">—</div><div class="hint">Dükkân fiyatına göre</div></div>
+  <div class="metric"><div class="label">Platform komisyonu</div><div class="value" id="homeCommission">12%</div><div class="hint">Ayarlarından değiştir</div></div>
+ </div></div>
+ <div class="sectionhead"><h2>Ürün fiyat kontrolü</h2><button class="link" onclick="go('products')">Tüm ürünler</button></div><div class="card" id="homeProducts"></div>
+ <button class="primary" onclick="go('productform')">＋ Yeni ürün / reçete oluştur</button>
+</section>
+<section id="ingredients" class="page">
+ <div class="sectionhead"><h2>Malzeme kartları</h2><span class="pill">BİRİM MALİYET</span></div>
+ <div class="card"><h3>Yeni malzeme ekle</h3>
+  <label>Malzeme adı</label><input id="iName" placeholder="Örn. Somon fileto">
+  <div class="two"><div><label>Alış miktarı</label><input id="iQty" type="number" step=".001" placeholder="1000"></div><div><label>Birim</label><select id="iUnit"><option value="g">gram (g)</option><option value="ml">mililitre (ml)</option><option value="adet">adet</option></select></div></div>
+  <label>Alış fiyatı (₺)</label><input id="iPrice" type="number" step=".01" placeholder="450">
+  <label>Alış fiyatının KDV durumu</label><select id="iVat"><option value="included">KDV dahil</option><option value="excluded">KDV hariç</option></select>
+  <button class="primary" onclick="addIngredient()">Malzemeyi kaydet</button>
+  <p class="small">Örnek: 1 kg peynir 280 TL ise miktar 1000, birim gram, fiyat 280 gir. Uygulama gram başına maliyeti hesaplar. Reçetede gram kullan.</p>
+ </div>
+ <div class="card"><h3>Kayıtlı malzemeler</h3><div id="ingredientList"></div></div>
+</section>
+<section id="products" class="page">
+ <div class="sectionhead"><h2>Ürünler ve fiyatlar</h2><button class="link" onclick="go('productform')">＋ Yeni ürün</button></div><div id="productList" class="card"></div>
+</section>
+<section id="productform" class="page">
+ <div class="sectionhead"><h2 id="productFormTitle">Ürün reçetesi</h2><span class="pill">REÇETE</span></div>
+ <div class="card">
+  <input id="pId" type="hidden">
+  <label>Ürün adı</label><input id="pName" placeholder="Örn. Somon Burger">
+  <div class="two"><div><label>Hedef Food Cost (%)</label><input id="pTarget" type="number" step=".1" value="30"></div><div><label>Paket / ambalaj maliyeti (₺)</label><input id="pPack" type="number" step=".01" value="0"></div></div>
+  <div class="section"><h3>Reçete malzemeleri</h3><div class="two"><div><label>Malzeme</label><select id="rIngredient"></select></div><div><label>Miktar (g / ml / adet)</label><input id="rQty" type="number" step=".01" placeholder="150"></div></div><button class="secondary" style="width:100%;margin-top:9px" onclick="addRecipeLine()">＋ Reçeteye malzeme ekle</button><div id="recipeLines" class="section"></div></div>
+  <div class="result"><div class="label">TOPLAM REÇETE MALİYETİ</div><div class="big" id="recipeCost">₺0,00</div><div class="small" id="recipeBreakdown">Malzeme ve ambalaj maliyetinin toplamı</div></div>
+  <button class="primary" onclick="saveProduct()">Ürünü kaydet ve fiyatları hesapla</button><button class="secondary" style="width:100%;margin-top:8px" onclick="go('products')">Vazgeç</button>
+ </div>
+</section>
+<section id="settings" class="page">
+ <h2>Fiyatlandırma ayarları</h2>
+ <div class="card"><h3>Genel hedef</h3><label>Varsayılan hedef Food Cost (%)</label><input id="sTarget" type="number" step=".1" value="30">
+ <div class="section"><h3>Yemek platformu kesintileri</h3>
+  <div class="two"><div><label>Platform komisyonu (%)</label><input id="sCommission" type="number" step=".1" value="12"></div><div><label>Komisyon KDV (%)</label><input id="sCommissionVat" type="number" step=".1" value="20"></div></div>
+  <div class="two"><div><label>İndirim (%)</label><input id="sDiscount" type="number" step=".1" value="0"></div><div><label>Kurye / sipariş (₺)</label><input id="sCourier" type="number" step=".01" value="35"></div></div>
+  <p class="small">Hesap, indirimin işletme tarafından karşılandığını ve komisyonun indirim sonrası satış tutarından kesildiğini varsayar. Komisyon KDV'si yalnızca komisyon bedeline uygulanır. Sözleşmendeki oranları gir.</p>
+  <button class="primary" onclick="saveSettings()">Ayarları kaydet</button>
+ </div></div>
+ <div class="card"><h3>Yedekleme</h3><p class="small">Kayıtların bu iPhone'daki tarayıcıda tutulur. Düzenli yedek indirmeni öneririm.</p><div class="two"><button class="secondary" onclick="backup()">Yedek indir</button><button class="secondary" onclick="$('restore').click()">Yedek yükle</button></div><input id="restore" type="file" accept="application/json" hidden onchange="restore(event)"></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Özet</button>
+ <button data-page="ingredients" onclick="go('ingredients')"><b>🥬</b>Malzemeler</button>
+ <button data-page="products" onclick="go('products')"><b>▤</b>Ürünler</button>
+ <button data-page="productform" onclick="newProduct()"><b>＋</b>Reçete</button>
+ <button data-page="settings" onclick="go('settings')"><b>⚙</b>Ayarlar</button>
+</nav>
+<script>
+const KEY='fishcost-v1', $=id=>document.getElementById(id), money=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}), fmt=n=>(Number(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:3});
+const defaults=()=>({settings:{target:30,commission:12,commissionVat:20,discount:0,courier:35},ingredients:[],products:[]});
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){db=defaults()}
+if(!db.settings)db.settings=defaults().settings;if(!db.ingredients)db.ingredients=[];if(!db.products)db.products=[];
+let draft=[];
+function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render()}
+function unitCost(i){return i.price/i.qty}
+function costOf(p){return (p.lines||[]).reduce((s,l)=>{let i=db.ingredients.find(x=>x.id===l.ingredientId);return s+(i?unitCost(i)*l.qty:0)},0)+(p.pack||0)}
+function pricing(cost,target){
+ let t=Math.max(.01,target)/100, s=db.settings, commission=s.commission/100, vat=s.commissionVat/100, discount=s.discount/100;
+ let shop=cost/t, denominator=(1-discount)*(1-commission*(1+vat));
+ let platform=denominator>0?(cost/t+s.courier)/denominator:0;
+ let discounted=platform*(1-discount), fee=discounted*commission, feeVat=fee*vat, net=discounted-fee-feeVat-s.courier;
+ return {shop,platform,net,fc:net>0?cost/net*100:0,fee,feeVat,discountAmount:platform*discount,profit:net-cost};
+}
+function refreshDraft(){let c=draft.reduce((s,l)=>{let i=db.ingredients.find(x=>x.id===l.ingredientId);return s+(i?unitCost(i)*l.qty:0)},0)+(+ $('pPack').value||0);$('recipeCost').textContent=money(c);$('recipeBreakdown').textContent=draft.length+' malzeme satırı + ambalaj';}
+function addIngredient(){let name=$('iName').value.trim(),qty=+$('iQty').value,price=+$('iPrice').value,unit=$('iUnit').value;if(!name||qty<=0||price<0){alert('Malzeme adı, alış miktarı ve fiyatını kontrol et.');return}db.ingredients.push({id:Date.now(),name,qty,price,unit,vat:$('iVat').value});persist();$('iName').value='';$('iQty').value='';$('iPrice').value='';render();alert('Malzeme kaydedildi.')}
+function addRecipeLine(){let id=+$('rIngredient').value,qty=+$('rQty').value;if(!id||qty<=0){alert('Malzeme ve miktar seç.');return}draft.push({ingredientId:id,qty});$('rQty').value='';renderDraft();refreshDraft()}
+function renderDraft(){$('recipeLines').innerHTML=draft.map((l,n)=>{let i=db.ingredients.find(x=>x.id===l.ingredientId);return `<div class="listitem row"><div><div class="itemname">${i?.name||'Silinmiş malzeme'}</div><div class="meta">${fmt(l.qty)} ${i?.unit||''} · ${money(i?unitCost(i)*l.qty:0)}</div></div><button class="danger" onclick="draft.splice(${n},1);renderDraft();refreshDraft()">Sil</button></div>`}).join('')||'<div class="empty">Henüz reçeteye malzeme eklenmedi.</div>'}
+function newProduct(){draft=[];$('pId').value='';$('pName').value='';$('pTarget').value=db.settings.target;$('pPack').value='0';$('productFormTitle').textContent='Yeni ürün reçetesi';renderDraft();refreshDraft();go('productform')}
+function saveProduct(){let name=$('pName').value.trim();if(!name){alert('Ürün adı gir.');return}if(!draft.length){alert('En az bir malzeme ekle.');return}let id=+$('pId').value||Date.now(),p={id,name,target:+$('pTarget').value||db.settings.target,pack:+$('pPack').value||0,lines:draft};let ix=db.products.findIndex(x=>x.id===id);if(ix>=0)db.products[ix]=p;else db.products.push(p);persist();go('products')}
+function editProduct(id){let p=db.products.find(x=>x.id===id);if(!p)return;draft=JSON.parse(JSON.stringify(p.lines));$('pId').value=p.id;$('pName').value=p.name;$('pTarget').value=p.target;$('pPack').value=p.pack;$('productFormTitle').textContent='Ürünü düzenle';renderDraft();refreshDraft();go('productform')}
+function removeProduct(id){if(confirm('Ürün silinsin mi?')){db.products=db.products.filter(x=>x.id!==id);persist();render()}}
+function saveSettings(){db.settings={target:+$('sTarget').value||30,commission:+$('sCommission').value||0,commissionVat:+$('sCommissionVat').value||0,discount:+$('sDiscount').value||0,courier:+$('sCourier').value||0};persist();render();alert('Fiyatlandırma ayarları kaydedildi.')}
+function render(){let s=db.settings;$('homeTarget').textContent=s.target;$('homeCommission').textContent=s.commission+'%';$('countProducts').textContent=db.products.length;$('countIngredients').textContent=db.ingredients.length;
+ let vals=db.products.map(p=>pricing(costOf(p),p.target).shop>0?costOf(p)/pricing(costOf(p),p.target).shop*100:null).filter(x=>x!==null);$('avgFC').textContent=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1)+'%':'—';
+ $('sTarget').value=s.target;$('sCommission').value=s.commission;$('sCommissionVat').value=s.commissionVat;$('sDiscount').value=s.discount;$('sCourier').value=s.courier;
+ $('ingredientList').innerHTML=db.ingredients.map(i=>`<div class="listitem row"><div><div class="itemname">${i.name}</div><div class="meta">${fmt(i.qty)} ${i.unit} alış · ${money(i.price)} · birim ${money(unitCost(i))}/${i.unit}</div></div><button class="danger" onclick="deleteIngredient(${i.id})">Sil</button></div>`).join('')||'<div class="empty">Henüz malzeme eklenmedi.</div>';
+ $('rIngredient').innerHTML=db.ingredients.map(i=>`<option value="${i.id}">${i.name} · ${money(unitCost(i))}/${i.unit}</option>`).join('')||'<option value="">Önce malzeme ekle</option>';
+ $('productList').innerHTML=db.products.map(p=>productCard(p)).join('')||'<div class="empty">Henüz ürün yok. Önce malzeme kartlarını oluştur, sonra reçeteni ekle.</div>';
+ $('homeProducts').innerHTML=db.products.slice(0,4).map(p=>productCard(p,true)).join('')||'<div class="empty">İlk ürün reçeteni oluşturarak başlayabilirsin.</div>';
+ if($('productform').classList.contains('active')){renderDraft();refreshDraft()}
+}
+function productCard(p,compact=false){let c=costOf(p),r=pricing(c,p.target);return `<div class="listitem"><div class="row"><div><div class="itemname">${p.name}</div><div class="meta">${(p.lines||[]).length} malzeme · maliyet ${money(c)} · hedef FC ${p.target}%</div></div><span class="badge">${p.target}% FC</span></div><div class="grid section"><div class="metric"><div class="label">Dükkân satış fiyatı</div><div class="value teal">${money(r.shop)}</div><div class="hint">Hedef food cost</div></div><div class="metric"><div class="label">Platform satış fiyatı</div><div class="value gold">${money(r.platform)}</div><div class="hint">Kesintiler dahil</div></div></div><div class="result"><div class="resultrow"><span>Platformdan tahmini net</span><b>${money(r.net)}</b></div><div class="resultrow"><span>Platform food cost</span><b>${r.fc.toFixed(1)}%</b></div><div class="resultrow"><span>Malzeme sonrası kalan</span><b>${money(r.profit)}</b></div><div class="resultrow"><span>Komisyon + KDV + indirim + kurye</span><b>${money(r.discountAmount+r.fee+r.feeVat+db.settings.courier)}</b></div></div><div class="row" style="justify-content:flex-end;margin-top:7px"><button class="link" onclick="editProduct(${p.id})">Düzenle</button><button class="danger" onclick="removeProduct(${p.id})">Sil</button></div></div>`}
+function deleteIngredient(id){if(db.products.some(p=>p.lines.some(l=>l.ingredientId===id))){alert('Bu malzeme bir reçetede kullanılıyor. Önce ilgili ürün reçetesinden çıkar.');return}if(confirm('Malzeme silinsin mi?')){db.ingredients=db.ingredients.filter(i=>i.id!==id);persist();render()}}
+function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='fishcost-yedek.json';a.click();URL.revokeObjectURL(u)}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.ingredients||!x.products||!x.settings)throw 0;db=x;persist();render();alert('Yedek yüklendi.')}catch(z){alert('Yedek dosyası geçersiz.')}};r.readAsText(f)}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
+</script></body></html>
