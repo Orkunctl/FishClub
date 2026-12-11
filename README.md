@@ -1,18 +1,18 @@
-# FishCost
+# FishCost · Fish Club
 
-Fish Club için iPhone uyumlu PWA: malzeme alış fiyatı, gram/ml/adet birim maliyeti, reçete maliyeti, hedef food cost, dükkân fiyatı ve platform fiyatı.
+iPhone uyumlu PWA. Toz mavi tema, Fish Club logosu, malzeme kartları, ürün reçeteleri, food cost fiyatlandırması ve çok satırlı sipariş fişi.
+
+## Sipariş fişi
+- Birden fazla kayıtlı ürün aynı fişe eklenebilir.
+- Her satır için adet ve o anki satış birim fiyatı manuel girilir.
+- Ürün maliyeti kayıtlı reçeteden alınır.
+- İndirim, komisyon, komisyon KDV'si ve kurye her fişte düzenlenebilir.
+- Kalan = Genel toplam - ürün maliyeti - indirim - komisyon - komisyon KDV'si - kurye.
+- Komisyon indirim düşüldükten sonraki tutardan, komisyon KDV'si komisyon bedelinden hesaplanır.
+- Kurye fiş başına sabit tutardır.
 
 ## Yayınlama
-Dosyaları GitHub deposunun kök dizinine yükleyin. GitHub Pages: Deploy from a branch, main, /(root).
+ZIP içindeki dosyaları GitHub deposunun kök dizinine yükleyin ve Pages'i main / (root) olarak kullanın.
 
-## iPhone kurulumu
-HTTPS adresini Safari'de açın > Paylaş > Ana Ekrana Ekle.
-
-## Hesaplama varsayımı
-Dükkân fiyatı = reçete maliyeti / hedef food cost.
-Platform fiyatı, indirim sonrası tutardan komisyon ve komisyon KDV'si kesildiği ve sipariş başına kurye giderinin işletmede kaldığı varsayımıyla hedef food cost'a göre geriye doğru hesaplanır. Komisyon, KDV, indirim ve kurye oranlarını Ayarlar bölümünde işletmenizin sözleşmesine göre güncelleyin.
-
-Kayıtlar cihazın tarayıcısında localStorage ile saklanır. Düzenli JSON yedeği alın. Bulut eşitleme bulunmaz.
-
-## Marka görseli
-Fish Club logosu `fishclub-logo.jpg` olarak uygulama üst bölümünde ve uygulama simgelerinde kullanılır.
+## Veri
+Mevcut `fishcost-v1` yerel kayıt anahtarı korunmuştur. Yine de güncellemeden önce Ayarlar bölümünden JSON yedeği alın. Veriler bu cihaz ve tarayıcıda saklanır; bulut eşitleme yoktur.

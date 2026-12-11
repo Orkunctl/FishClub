@@ -15,7 +15,27 @@ label{display:block;color:#aabbd0;font-size:12px;margin:12px 0 6px}input,select{
 button{font:inherit}.primary{width:100%;padding:13px 14px;border:0;border-radius:14px;background:linear-gradient(100deg,#138ed0,#36c4ed);color:white;font-weight:750;margin-top:13px}.secondary{background:#1b3047;border:1px solid #35516c;color:#e6f1fb;border-radius:12px;padding:10px 12px}.danger{color:var(--red);background:none;border:0;padding:5px}.small{font-size:11px;color:var(--muted);line-height:1.5}.listitem{padding:12px 0;border-bottom:1px solid #293d54}.listitem:last-child{border-bottom:0}.itemname{font-weight:650}.meta{font-size:11px;color:var(--muted);margin-top:4px}.price{font-weight:750;white-space:nowrap}.empty{text-align:center;color:var(--muted);font-size:13px;padding:22px 8px}
 nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#091421ed;backdrop-filter:blur(18px);border-top:1px solid #263a52;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}nav button{border:0;background:none;color:#8499b1;font-size:9px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 3px;min-width:0}nav b{font-size:19px;font-weight:500}nav button.active{color:var(--blue)}
 .result{background:linear-gradient(145deg,#0d3042,#102b3d);border:1px solid #28617a;border-radius:18px;padding:15px;margin-top:13px}.result .big{font-size:28px;font-weight:800;color:#78e6d0}.resultrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff15;font-size:12px}.resultrow:last-child{border:0}.badge{background:#143d38;color:#7ce4c8;padding:4px 7px;border-radius:7px;font-size:10px}
-</style></head>
+</style>
+<style>
+:root{color-scheme:light;--bg:#eaf3fb;--panel:#fff;--panel2:#f4f8fc;--line:#c8dced;--txt:#17324d;--muted:#607b95;--blue:#6baed6;--teal:#4c9fb3;--gold:#739fc4;--red:#c65d70}
+body{background:linear-gradient(180deg,#dcecf8 0%,#eef5fb 45%,#e6f0f8 100%);color:#17324d}
+.card{background:linear-gradient(145deg,#fff,#f4f8fc);border:1px solid #c7dced;box-shadow:0 9px 24px #54789518}
+.metric{background:#edf5fb;border:1px solid #c8dced}
+.label,.small,.hint,.meta,.sub{color:#607b95}
+input,select{background:#f8fbfe;border:1px solid #b9d2e5;color:#17324d}
+input:focus,select:focus{outline:2px solid #9bc8e4}
+.primary{background:linear-gradient(100deg,#79b7dc,#a5cde8);color:#12314b;box-shadow:0 5px 14px #679fc533}
+.secondary{background:#e3eff8;border:1px solid #b9d2e5;color:#234765}
+.danger{color:#c65d70}
+nav{background:#f7fbffed;border-top:1px solid #c7dced;box-shadow:0 -5px 20px #54789514}
+nav button{color:#6a8299}nav button.active{color:#287eae}
+.pill{border:1px solid #b7d4e8;background:#e7f2fa;color:#326c91}
+.badge{background:#dff1f5;color:#287487}
+.result{background:linear-gradient(145deg,#e1f1fa,#f2f8fc);border:1px solid #acd0e6;color:#17324d}
+.result .big{color:#277f99}.resultrow{border-bottom:1px solid #c9dce9}
+.listitem{border-bottom:1px solid #d6e4ef}.empty{color:#607b95}
+</style>
+</head>
 <body>
 <header style="display:block;padding-top:16px"><div style="display:flex;justify-content:center;background:#fff;border-radius:14px;padding:6px 10px;margin-bottom:12px"><img src="fishclub-logo.jpg" alt="Fish Club Seafood Kitchen" style="display:block;width:100%;max-width:390px;height:auto;object-fit:contain"></div><div class="row"><div><h1>FishCost</h1><div class="sub">Reçete, maliyet ve doğru fiyat</div></div><span class="pill">FOOD COST</span></div></header>
 <main>
@@ -56,6 +76,44 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-ar
   <button class="primary" onclick="saveProduct()">Ürünü kaydet ve fiyatları hesapla</button><button class="secondary" style="width:100%;margin-top:8px" onclick="go('products')">Vazgeç</button>
  </div>
 </section>
+
+<section id="receipts" class="page">
+ <div class="sectionhead"><h2>Sipariş fişi</h2><span class="pill">SİPARİŞ KÂR HESABI</span></div>
+ <div class="card">
+  <div class="two"><div><label>Fiş / sipariş numarası</label><input id="oNumber" placeholder="Örn. TY-1045"></div><div><label>Tarih</label><input id="oDate" type="date"></div></div>
+  <label>Ürün seç</label><select id="oProduct"></select>
+  <div class="two"><div><label>Adet</label><input id="oQty" type="number" min="1" step="1" value="1"></div><div><label>O anki satış fiyatı (₺)</label><input id="oPrice" type="number" min="0" step=".01" placeholder="Manuel gir"></div></div>
+  <button class="secondary" style="width:100%;margin-top:10px" onclick="addOrderLine()">＋ Fişe ürün ekle</button>
+  <div class="section"><h3>Fişteki ürünler</h3><div id="orderLines"></div></div>
+ </div>
+ <div class="card">
+  <h3>Kesinti oranları</h3>
+  <div class="two">
+   <div><label>İndirim (%)</label><input id="oDiscount" type="number" step=".01" value="15" oninput="renderOrderCalc()"></div>
+   <div><label>Komisyon (%)</label><input id="oCommission" type="number" step=".01" value="12" oninput="renderOrderCalc()"></div>
+   <div><label>Komisyon KDV (%)</label><input id="oCommissionVat" type="number" step=".01" value="20" oninput="renderOrderCalc()"></div>
+   <div><label>Kurye gideri (₺)</label><input id="oCourier" type="number" step=".01" value="85" oninput="renderOrderCalc()"></div>
+  </div>
+  <p class="small">Her fişte oranları değiştirebilirsin. Komisyon, indirim düşüldükten sonraki satış tutarı üzerinden hesaplanır. Komisyon KDV'si komisyon bedeline uygulanır. Kurye tutarı fiş başına girilir.</p>
+ </div>
+ <div class="card">
+  <h3>Fiş hesap özeti</h3>
+  <div class="result">
+   <div class="resultrow"><span>Ürünlerin genel toplamı</span><b id="oGross">₺0,00</b></div>
+   <div class="resultrow"><span>Ürün maliyeti</span><b id="oCost">− ₺0,00</b></div>
+   <div class="resultrow"><span>İndirim</span><b id="oDiscountValue">− ₺0,00</b></div>
+   <div class="resultrow"><span>Platform komisyonu</span><b id="oCommissionValue">− ₺0,00</b></div>
+   <div class="resultrow"><span>Komisyon KDV'si</span><b id="oCommissionVatValue">− ₺0,00</b></div>
+   <div class="resultrow"><span>Kurye gideri</span><b id="oCourierValue">− ₺0,00</b></div>
+   <div class="resultrow" style="font-size:16px;padding-top:12px"><strong>Sana kalan tutar</strong><strong class="big" id="oNet">₺0,00</strong></div>
+   <div class="small" id="oFcInfo">Fiş food cost: —</div>
+  </div>
+  <label>Not (isteğe bağlı)</label><input id="oNote" placeholder="Örn. Trendyol Yemek / online ödeme">
+  <button class="primary" onclick="saveReceipt()">Sipariş fişini kaydet</button>
+  <button class="secondary" style="width:100%;margin-top:8px" onclick="clearOrder()">Fişi temizle</button>
+ </div>
+ <div class="card"><div class="sectionhead"><h3>Kayıtlı sipariş fişleri</h3><span class="pill" id="receiptCount">0 FİŞ</span></div><div id="receiptHistory"></div></div>
+</section>
 <section id="settings" class="page">
  <h2>Fiyatlandırma ayarları</h2>
  <div class="card"><h3>Genel hedef</h3><label>Varsayılan hedef Food Cost (%)</label><input id="sTarget" type="number" step=".1" value="30">
@@ -72,14 +130,14 @@ nav{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-ar
  <button class="active" data-page="home" onclick="go('home')"><b>⌂</b>Özet</button>
  <button data-page="ingredients" onclick="go('ingredients')"><b>🥬</b>Malzemeler</button>
  <button data-page="products" onclick="go('products')"><b>▤</b>Ürünler</button>
- <button data-page="productform" onclick="newProduct()"><b>＋</b>Reçete</button>
+ <button data-page="productform" onclick="newProduct()"><b>＋</b>Reçete</button><button data-page="receipts" onclick="newOrder()"><b>▣</b>Fiş</button>
  <button data-page="settings" onclick="go('settings')"><b>⚙</b>Ayarlar</button>
 </nav>
 <script>
 const KEY='fishcost-v1', $=id=>document.getElementById(id), money=n=>'₺'+(Number(n)||0).toLocaleString('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2}), fmt=n=>(Number(n)||0).toLocaleString('tr-TR',{maximumFractionDigits:3});
-const defaults=()=>({settings:{target:30,commission:12,commissionVat:20,discount:0,courier:35},ingredients:[],products:[]});
+const defaults=()=>({settings:{target:30,commission:12,commissionVat:20,discount:15,courier:85},ingredients:[],products:[],receipts:[]});
 let db;try{db=JSON.parse(localStorage.getItem(KEY))||defaults()}catch(e){db=defaults()}
-if(!db.settings)db.settings=defaults().settings;if(!db.ingredients)db.ingredients=[];if(!db.products)db.products=[];
+if(!db.settings)db.settings=defaults().settings;if(!db.ingredients)db.ingredients=[];if(!db.products)db.products=[];if(!Array.isArray(db.receipts))db.receipts=[];
 let draft=[];
 function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
 function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));window.scrollTo(0,0);render()}
@@ -113,6 +171,45 @@ function render(){let s=db.settings;$('homeTarget').textContent=s.target;$('home
 function renderProductList(){let q=($('productSearch')?.value||'').trim().toLocaleLowerCase('tr-TR');let list=db.products.filter(p=>p.name.toLocaleLowerCase('tr-TR').includes(q));$('productList').innerHTML=list.map(p=>productCard(p)).join('')||'<div class="empty">'+(q?'Aramana uygun ürün bulunamadı.':'Henüz ürün yok. Önce malzeme kartlarını oluştur, sonra reçeteni ekle.')+'</div>'}
 function productCard(p,compact=false){let c=costOf(p),r=pricing(c,p.target);return `<div class="listitem"><div class="row"><div><div class="itemname">${p.name}</div><div class="meta">${(p.lines||[]).length} malzeme · maliyet ${money(c)} · hedef FC ${p.target}%</div></div><span class="badge">${p.target}% FC</span></div><div class="grid section"><div class="metric"><div class="label">Dükkân satış fiyatı</div><div class="value teal">${money(r.shop)}</div><div class="hint">Hedef food cost</div></div><div class="metric"><div class="label">Platform satış fiyatı</div><div class="value gold">${money(r.platform)}</div><div class="hint">Kesintiler dahil</div></div></div><div class="result"><div class="resultrow"><span>Platformdan tahmini net</span><b>${money(r.net)}</b></div><div class="resultrow"><span>Platform food cost</span><b>${r.fc.toFixed(1)}%</b></div><div class="resultrow"><span>Malzeme sonrası kalan</span><b>${money(r.profit)}</b></div><div class="resultrow"><span>Komisyon + KDV + indirim + kurye</span><b>${money(r.discountAmount+r.fee+r.feeVat+db.settings.courier)}</b></div></div><div class="row" style="justify-content:flex-end;margin-top:7px"><button class="link" onclick="editProduct(${p.id})">Düzenle</button><button class="danger" onclick="removeProduct(${p.id})">Sil</button></div></div>`}
 function deleteIngredient(id){if(db.products.some(p=>p.lines.some(l=>l.ingredientId===id))){alert('Bu malzeme bir reçetede kullanılıyor. Önce ilgili ürün reçetesinden çıkar.');return}if(confirm('Malzeme silinsin mi?')){db.ingredients=db.ingredients.filter(i=>i.id!==id);persist();render()}}
+
+let orderDraft=[];
+function newOrder(){
+ orderDraft=[];$('oNumber').value='';$('oDate').value=new Date().toISOString().slice(0,10);$('oQty').value=1;$('oPrice').value='';$('oNote').value='';
+ $('oDiscount').value=db.settings.discount??15;$('oCommission').value=db.settings.commission??12;$('oCommissionVat').value=db.settings.commissionVat??20;$('oCourier').value=db.settings.courier??85;
+ renderOrderLines();renderOrderCalc();go('receipts');
+}
+function addOrderLine(){
+ const productId=Number($('oProduct').value),qty=Number($('oQty').value),price=Number($('oPrice').value),product=db.products.find(p=>p.id===productId);
+ if(!product){alert('Önce ürün seç. Ürün listesi boşsa ürün reçetesi oluştur.');return}
+ if(!Number.isFinite(qty)||qty<=0||!Number.isFinite(price)||price<0){alert('Adet ve o anki satış fiyatını kontrol et.');return}
+ orderDraft.push({productId,name:product.name,qty,unitPrice:price,unitCost:costOf(product)});
+ $('oQty').value=1;$('oPrice').value='';renderOrderLines();renderOrderCalc();
+}
+function removeOrderLine(index){orderDraft.splice(index,1);renderOrderLines();renderOrderCalc()}
+function renderOrderLines(){
+ $('orderLines').innerHTML=orderDraft.map((l,i)=>`<div class="listitem row"><div style="min-width:0"><div class="itemname">${l.name}</div><div class="meta">${l.qty} adet × ${money(l.unitPrice)} · maliyet ${money(l.unitCost)} / adet</div></div><div style="text-align:right;white-space:nowrap"><b>${money(l.qty*l.unitPrice)}</b><br><button class="danger" onclick="removeOrderLine(${i})">Çıkar</button></div></div>`).join('')||'<div class="empty">Fişe henüz ürün eklenmedi.</div>';
+}
+function getOrderCalculation(){
+ const gross=orderDraft.reduce((s,l)=>s+l.qty*l.unitPrice,0),productCost=orderDraft.reduce((s,l)=>s+l.qty*l.unitCost,0);
+ const discountRate=Math.max(0,Number($('oDiscount').value)||0)/100,commissionRate=Math.max(0,Number($('oCommission').value)||0)/100,vatRate=Math.max(0,Number($('oCommissionVat').value)||0)/100;
+ const discount=gross*discountRate,commission=(gross-discount)*commissionRate,commissionVat=commission*vatRate,courier=Math.max(0,Number($('oCourier').value)||0),net=gross-productCost-discount-commission-commissionVat-courier;
+ return {gross,productCost,discount,commission,commissionVat,courier,net,fc:gross>0?productCost/gross*100:0,discountRate:discountRate*100,commissionRate:commissionRate*100,vatRate:vatRate*100};
+}
+function renderOrderCalc(){
+ if(!$('oGross'))return;const c=getOrderCalculation();
+ $('oGross').textContent=money(c.gross);$('oCost').textContent='− '+money(c.productCost);$('oDiscountValue').textContent='− '+money(c.discount);$('oCommissionValue').textContent='− '+money(c.commission);$('oCommissionVatValue').textContent='− '+money(c.commissionVat);$('oCourierValue').textContent='− '+money(c.courier);$('oNet').textContent=money(c.net);$('oFcInfo').textContent='Fiş food cost (indirim öncesi ciroya göre): '+c.fc.toFixed(1)+'%';
+}
+function saveReceipt(){
+ if(!orderDraft.length){alert('Fişe en az bir ürün ekle.');return}const c=getOrderCalculation();
+ db.receipts.unshift({id:Date.now(),number:$('oNumber').value.trim(),date:$('oDate').value||new Date().toISOString().slice(0,10),note:$('oNote').value.trim(),lines:JSON.parse(JSON.stringify(orderDraft)),calc:c});
+ persist();orderDraft=[];renderOrderLines();renderOrderCalc();renderReceiptHistory();alert('Sipariş fişi kaydedildi. Kalan tutar: '+money(c.net));
+}
+function clearOrder(){if(orderDraft.length&&!confirm('Fişteki ürünler temizlensin mi?'))return;orderDraft=[];$('oNumber').value='';$('oNote').value='';renderOrderLines();renderOrderCalc()}
+function renderReceiptHistory(){
+ if(!$('receiptHistory'))return;$('receiptCount').textContent=db.receipts.length+' FİŞ';
+ $('receiptHistory').innerHTML=db.receipts.map(r=>`<div class="listitem"><div class="row"><div><div class="itemname">${r.number||'Sipariş fişi'}</div><div class="meta">${r.date} · ${(r.lines||[]).length} ürün satırı · ${r.lines.reduce((a,l)=>a+l.qty,0)} adet</div></div><div style="text-align:right"><b>${money(r.calc.net)}</b><div class="meta">Kalan</div></div></div><div class="meta">Genel toplam ${money(r.calc.gross)} · Maliyet ${money(r.calc.productCost)}</div></div>`).join('')||'<div class="empty">Henüz sipariş fişi kaydedilmedi.</div>';
+}
+
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='fishcost-yedek.json';a.click();URL.revokeObjectURL(u)}
 function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.ingredients||!x.products||!x.settings)throw 0;db=x;persist();render();alert('Yedek yüklendi.')}catch(z){alert('Yedek dosyası geçersiz.')}};r.readAsText(f)}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));render();
